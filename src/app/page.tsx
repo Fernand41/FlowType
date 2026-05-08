@@ -1,65 +1,101 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useGame } from '@/lib/store'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import Button from '@/components/ui/Button'
+
+export default function HomePage() {
+  const router = useRouter()
+  const { setPseudo } = useGame()
+  const [input, setInput] = useState('')
+
+  function handleStart() {
+    if (input.trim().length < 2) return
+    setPseudo(input.trim())
+    router.push('/lang')
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen flex flex-col bg-[#f7f7f9]">
+      <Navbar />
+
+      {/* Hero */}
+      <main className="flex-1 flex flex-col items-center justify-center px-6 py-12 text-center">
+
+        <h1 className="font-display font-extrabold text-[clamp(52px,9vw,88px)] tracking-tight text-[#111118] leading-none mb-4 fade-up">
+          FLOWTYPE
+        </h1>
+        <p className="text-lg text-[#888899] font-light mb-1 fade-up">
+          Dominez le rythme. Entrez dans le flux.
+        </p>
+        <p className="font-mono italic text-sm text-[#5c4ef5] mb-10 fade-up">
+          30 secondes pour prouver votre vitesse.
+        </p>
+
+        {/* Card */}
+        <div className="bg-white border border-[#e3e2ee] rounded-2xl p-8 shadow-sm w-full max-w-md fade-up">
+          <h2 className="font-display font-bold text-[15px] tracking-[0.08em] uppercase mb-2">
+            Prêt pour le défi ?
+          </h2>
+          <p className="text-[13.5px] text-[#888899] mb-6">
+            Saisissez votre pseudo pour commencer votre session.
           </p>
+
+          <input
+            type="text"
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleStart()}
+            placeholder="Votre pseudo de légende..."
+            maxLength={20}
+            autoComplete="off"
+            className="w-full px-4 py-3.5 border-[1.5px] border-[#e3e2ee] rounded-xl font-mono text-sm bg-[#f7f7f9] text-[#111118] outline-none focus:border-[#5c4ef5] focus:bg-white transition-all mb-3.5 placeholder:text-[#c0bfd0]"
+          />
+
+          <Button
+            onClick={handleStart}
+            disabled={input.trim().length < 2}
+            fullWidth
+          >
+            ⚡ Commencer la partie
+          </Button>
+
+          {/* Badges */}
+          <div className="flex justify-center gap-8 mt-6 pt-6 border-t border-[#e3e2ee]">
+            {[
+              { icon: '⏱', label: '30S' },
+              { icon: '🌐', label: 'FR / EN' },
+              { icon: '⌫', label: 'BACKSPACE' },
+            ].map(b => (
+              <div key={b.label} className="flex flex-col items-center gap-1.5">
+                <div className="w-10 h-10 rounded-full border-[1.5px] border-[#e3e2ee] flex items-center justify-center text-base">
+                  {b.icon}
+                </div>
+                <span className="text-[11px] font-mono tracking-wider text-[#888899]">
+                  {b.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Tags */}
+        <div className="flex gap-2.5 mt-7 flex-wrap justify-center fade-up">
+          {['Gaming UI', 'High Performance', 'Minimalist Aesthetic'].map(tag => (
+            <span
+              key={tag}
+              className="text-xs text-[#888899] border border-[#e3e2ee] rounded-full px-3.5 py-1"
+            >
+              {tag}
+            </span>
+          ))}
         </div>
       </main>
+
+      <Footer />
     </div>
-  );
+  )
 }
